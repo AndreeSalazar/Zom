@@ -1,0 +1,18 @@
+[package]
+name = "zom-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "Apache-2.0"
+description = "Zom CLI - Interfaz de línea de comandos"
+
+[[bin]]
+name = "zom"
+path = "src/main.rs"
+
+[dependencies]
+zom-core = { path = "../zom-core" }
+zom-runtime = { path = "../zom-runtime" }
+backend-cpu = { path = "../backend-cpu" }
+backend-cuda = { path = "../backend-cuda" }
+backend-rocm = { path = "../backend-rocm" }

@@ -1,0 +1,10 @@
+[package]
+name = "backend-cuda"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "Apache-2.0"
+description = "Zom CUDA Backend - Ejecución en GPUs NVIDIA"
+
+[dependencies]
+zom-core = { path = "../zom-core" }

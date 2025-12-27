@@ -1,0 +1,27 @@
+# Zom - Dual License Structure
+# Copyright (C) 2024-2025 Eddi Andreé Salazar Matos
+
+This project uses a dual-license structure:
+
+## ADead-BIB Core (GPLv2)
+- Location: `src/rust/` (compiler, parser, codegen)
+- License: GNU General Public License v2.0
+- See: LICENSE-GPL2
+
+## Zom Backends (Apache 2.0)
+- Location: `crates/backend-rocm/`, `crates/backend-cuda/`, `crates/backend-cpu/`
+- License: Apache License 2.0
+- See: LICENSE-APACHE2
+
+## Summary
+| Component | License | File |
+|-----------|---------|------|
+| ADead-BIB Core | GPLv2 | LICENSE-GPL2 |
+| Zom IR | Apache 2.0 | LICENSE-APACHE2 |
+| Zom Runtime | Apache 2.0 | LICENSE-APACHE2 |
+| Backend ROCm | Apache 2.0 | LICENSE-APACHE2 |
+| Backend CUDA | Apache 2.0 | LICENSE-APACHE2 |
+| Backend CPU | Apache 2.0 | LICENSE-APACHE2 |
+
+---
+Author: Eddi Andreé Salazar Matos <eddi.salazar.dev@gmail.com>

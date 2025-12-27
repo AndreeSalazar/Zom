@@ -1,0 +1,13 @@
+[package]
+name = "zom-runtime"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "GPL-2.0"
+description = "Zom Runtime - Ejecución abstracta multi-backend"
+
+[dependencies]
+zom-core = { path = "../zom-core" }
+backend-cpu = { path = "../backend-cpu" }
+backend-cuda = { path = "../backend-cuda" }
+backend-rocm = { path = "../backend-rocm" }

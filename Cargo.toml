@@ -1,0 +1,77 @@
+# ============================================================================
+# ZOM - Zero Overhead Multi-backend
+# ============================================================================
+# Arquitectura: ADead-BIB Core + Backends extraíbles (CUDA/ROCm/Vulkan)
+#
+# Filosofía: ADead-BIB NO depende de CUDA ni ROCm.
+#            CUDA/ROCm dependen de ADead-BIB.
+#
+# Autor: Eddi Andreé Salazar Matos
+# ============================================================================
+
+[workspace]
+resolver = "2"
+members = [
+    "crates/zom-core",
+    "crates/zom-ir",
+    "crates/zom-runtime",
+    "crates/backend-cpu",
+    "crates/backend-cuda",
+    "crates/backend-rocm",
+    "crates/zom-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Eddi Andreé Salazar Matos"]
+license = "GPL-2.0"
+repository = "https://github.com/ADeadBIB/Zom"
+
+[workspace.dependencies]
+# Shared dependencies across crates
+nom = "7.1"
+object = { version = "0.36", features = ["write_core"] }
+goblin = "0.7"
+pelite = "0.10"
+ash = "0.38"
+gpu-allocator = "0.27"
+thiserror = "1.0"
+
+# Internal crates
+zom-core = { path = "crates/zom-core" }
+zom-ir = { path = "crates/zom-ir" }
+zom-runtime = { path = "crates/zom-runtime" }
+backend-cpu = { path = "crates/backend-cpu" }
+backend-cuda = { path = "crates/backend-cuda" }
+backend-rocm = { path = "crates/backend-rocm" }
+
+# ============================================================================
+# Legacy support: Keep original ADead-BIB structure working
+# ============================================================================
+[package]
+name = "zom-legacy"
+version = "1.2.0"
+edition = "2021"
+description = "Zom Legacy - ADead-BIB compatibility layer"
+
+[dependencies]
+nom = "7.1"
+object = { version = "0.36", features = ["write_core"] }
+goblin = "0.7"
+pelite = "0.10"
+ash = "0.38"
+gpu-allocator = "0.27"
+
+[lib]
+name = "adead_bib"
+path = "src/rust/lib.rs"
+
+[[bin]]
+name = "adeadc"
+path = "src/rust/main.rs"
+
+[[bin]]
+name = "zom"
+path = "src/rust/main.rs"
+

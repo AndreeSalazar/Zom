@@ -1,0 +1,10 @@
+[package]
+name = "backend-cpu"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "Apache-2.0"
+description = "Zom CPU Backend - Ejecución nativa x86-64 con SIMD"
+
+[dependencies]
+zom-core = { path = "../zom-core" }

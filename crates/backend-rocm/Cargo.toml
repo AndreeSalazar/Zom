@@ -1,0 +1,10 @@
+[package]
+name = "backend-rocm"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "Apache-2.0"
+description = "Zom ROCm Backend - Ejecución en GPUs AMD (Stub + Native)"
+
+[dependencies]
+zom-core = { path = "../zom-core" }

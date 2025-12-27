@@ -1,0 +1,10 @@
+[package]
+name = "zom-ir"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "GPL-2.0"
+description = "Zom IR - Representación intermedia para compilación"
+
+[dependencies]
+zom-core = { path = "../zom-core" }

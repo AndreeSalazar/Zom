@@ -1,0 +1,10 @@
+[package]
+name = "zom-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license = "GPL-2.0"
+description = "Zom Core - El corazón del sistema. Scheduler, Cost Model, Decision Engine."
+
+[dependencies]
+thiserror.workspace = true
