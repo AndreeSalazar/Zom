@@ -187,7 +187,7 @@ fn generate_gpu_kernel(kernel: &super::ir_to_hip::HipKernel, config: &ZomAmdConf
     // En realidad esto es mucho más complejo (AMD HSA ABI)
     
     // Magic para kernel AMD
-    code.extend_from_slice(&[0xAM, 0xD0, 0x00, 0x00]);
+    code.extend_from_slice(&[0xAD, 0xD0, 0x00, 0x00]);
     
     // Número de SGPRs y VGPRs
     code.push(16); // SGPRs
@@ -344,7 +344,7 @@ fn compile_gpu_instruction(instr: &super::ir_to_hip::HipInstr, _config: &ZomAmdC
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::zom_amd::core::ir_to_hip;
+    use crate::core::ir_to_hip;
     
     #[test]
     fn test_compile_cpu() {

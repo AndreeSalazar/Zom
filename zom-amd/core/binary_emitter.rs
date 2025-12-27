@@ -359,8 +359,8 @@ pub fn to_hex(binary: &[u8]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::zom_amd::core::hip_compiler;
-    use crate::zom_amd::core::ir_to_hip;
+    use crate::core::hip_compiler;
+    use crate::core::ir_to_hip;
     
     #[test]
     fn test_emit_pe64() {

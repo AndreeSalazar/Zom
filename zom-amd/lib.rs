@@ -40,6 +40,8 @@ pub mod codegen;
 pub mod hip_cpu;
 pub mod hip_gpu;
 pub mod runtime;
+pub mod optimizer;
+pub mod benchmark;
 
 // Re-exports principales
 pub use core::{ZomAmdCompiler, ZomAmdConfig, AmdMode, CompileResult};

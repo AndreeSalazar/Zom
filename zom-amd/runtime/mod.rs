@@ -74,7 +74,7 @@ impl ZomAmdRuntime {
                     name: info.name,
                     mode: "HIP-CPU".to_string(),
                     compute_units: info.compute_units,
-                    memory: info.total_memory,
+                    memory: info.total_memory as u64,
                     arch: "x86-64".to_string(),
                 }
             }
