@@ -1,206 +1,581 @@
-# ADead-BIB v1.2.0 - English Guide
+# 📖 Zom & ADead-BIB Complete Guide
 
-## What is ADead-BIB?
+> **The Zero Overhead Multi-backend Compiler System**
 
-ADead-BIB is a programming language that **compiles directly to native binary code**. No virtual machine, no interpreter. Your code becomes a real `.exe` executable.
+---
+
+## Table of Contents
+
+1. [Introduction](#introduction)
+2. [Installation](#installation)
+3. [ADead-BIB Language](#adead-bib-language)
+4. [Zom Backends](#zom-backends)
+5. [CLI Commands](#cli-commands)
+6. [Examples](#examples)
+7. [GPU Acceleration](#gpu-acceleration)
+8. [Troubleshooting](#troubleshooting)
+
+---
+
+## Introduction
+
+**Zom** is a compiler system with two main components:
+
+1. **ADead-BIB** - A programming language that compiles directly to native x86-64 machine code
+2. **Multi-Backend Runtime** - GPU acceleration via CUDA, ROCm, and Vulkan
+
+### Key Features
+
+- **Ultra-small binaries** (~1.5 KB for Hello World)
+- **No runtime required** - Direct machine code execution
+- **Dual syntax** - Write in Rust-style or Python-style
+- **Full OOP** - Classes, inheritance, traits, interfaces
+- **GPU support** - CUDA (NVIDIA), ROCm (AMD), Vulkan
+
+---
 
 ## Installation
 
-```bash
-# Clone the repository
-git clone https://github.com/user/ADead-BIB.git
-cd ADead-BIB
+### Requirements
 
-# Install (requires Rust)
+- **Rust** 1.70+ (install via [rustup](https://rustup.rs/))
+- **Windows 10/11** or **Linux**
+- **Optional**: NVIDIA GPU + CUDA for GPU acceleration
+
+### Quick Install
+
+```bash
+# Clone repository
+git clone https://github.com/ADeadBIB/Zom.git
+cd Zom
+
+# Build and install
+cargo build --release
 cargo install --path .
+
+# Verify
+adeadc --version
 ```
 
-## Basic Commands
+### Verify Installation
 
-| Command | Description |
-|---------|-------------|
-| `adeadc run file.adB` | Compile and run |
-| `adeadc build file.adB` | Compile only |
-| `adeadc check file.adB` | Check syntax |
+```bash
+# Create a test file
+echo 'println("Hello, Zom!")' > test.adB
 
-## Your First Program
+# Run it
+adeadc run test.adB
+```
 
-Create a file `hello.adB`:
+---
+
+## ADead-BIB Language
+
+### Hello World
 
 ```rust
+// Method 1: Direct script (no main needed)
+println("Hello, World!")
+
+// Method 2: Rust-style
 fn main() {
-    println("Hello, world!")
+    println("Hello from Rust-style!")
 }
-```
 
-Run:
-```bash
-adeadc run hello.adB
+// Method 3: Python-style
+def main():
+    println("Hello from Python-style!")
 ```
-
-## Basic Syntax
 
 ### Variables
 
 ```rust
-let x = 42          // Variable
-let y = 10          // Another variable
-const PI = 3        // Constant
-```
-
-### Operations
-
-```rust
-let sum = x + y         // Addition
-let diff = x - y        // Subtraction
-let product = x * y     // Multiplication
-let quotient = x / y    // Division
-```
-
-### Printing
-
-```rust
-// print - no newline
-print("Hello ")
-print("world")
-
-// println - automatic newline
-println("Hello world!")
-
-// Print numbers
+// Immutable (default)
 let x = 42
-print("x = ")
-println(x)
+let name = "Zom"
+
+// Mutable
+let mut counter = 0
+
+// Constants
+const PI = 3
+const MAX_SIZE = 1000
 ```
 
-### Escape Sequences
+### Data Types
 
 ```rust
-print("Line 1\n")       // \n = newline
-print("Tab:\tvalue")    // \t = tab
+// Integers
+let age = 25
+let negative = -10
+let big = 1_000_000  // Underscores for readability
+
+// Strings with escape sequences
+let greeting = "Hello\nWorld"  // Newline
+let tabbed = "Col1\tCol2"      // Tab
+let path = "C:\\Users\\Name"   // Backslash
+
+// Booleans
+let active = true
+let done = false
 ```
 
 ### Functions
 
 ```rust
-fn main() {
-    // Your code here
+// Rust-style with types
+fn add(a: i32, b: i32) -> i32 {
+    return a + b
 }
+
+// Python-style
+def multiply(x, y):
+    return x * y
+
+// Usage
+let sum = add(10, 20)
+let product = multiply(5, 6)
+println(sum)      // 30
+println(product)  // 30
 ```
 
-## Examples
-
-See the `examples/` folder:
-
-| File | Description |
-|------|-------------|
-| `hello.adB` | Hello world |
-| `variables.adB` | Variables and constants |
-| `aritmetica.adB` | Math operations |
-| `funciones.adB` | Functions |
-| `objetos.adB` | Object simulation |
-| `vectores.adB` | 2D vectors |
-| `juego.adB` | Game logic |
-| `println.adB` | Using println |
-| `binario.adB` | Native code |
-
-## Control Flow (v0.6.0)
-
-### If / Else
+### Control Flow
 
 ```rust
-let x = 10
-if x > 5 {
-    println("x is greater than 5")
+// If-else (Rust-style)
+if age >= 18 {
+    println("Adult")
 } else {
-    println("x is less or equal to 5")
+    println("Minor")
 }
-```
 
-### While
+// If-elif-else (Python-style)
+if score >= 90:
+    println("A")
+elif score >= 80:
+    println("B")
+elif score >= 70:
+    println("C")
+else:
+    println("F")
 
-```rust
+// While loop
 let i = 0
 while i < 5 {
     println(i)
     i = i + 1
 }
-```
 
-### For
-
-```rust
-for i in 0..5 {
+// For loop (Python-style)
+for i in range(5):
     println(i)
-}
 ```
 
-### Comparisons
+### Object-Oriented Programming
 
-| Operator | Meaning |
-|----------|---------|
-| `==` | Equal |
-| `!=` | Not equal |
-| `<` | Less than |
-| `>` | Greater than |
-| `<=` | Less or equal |
-| `>=` | Greater or equal |
-
-## Custom Functions (v0.7.0)
-
-### Define Functions
+#### Structs (Rust-style)
 
 ```rust
-fn add(a, b) {
+struct Point {
+    x: i32,
+    y: i32,
+}
+
+impl Point {
+    fn new(x: i32, y: i32) -> Point {
+        return Point { x: x, y: y }
+    }
+    
+    fn distance(&self) -> i32 {
+        return self.x + self.y
+    }
+    
+    fn move_by(&mut self, dx: i32, dy: i32) {
+        self.x = self.x + dx
+        self.y = self.y + dy
+    }
+}
+
+// Usage
+let p = Point::new(10, 20)
+println(p.distance())  // 30
+```
+
+#### Classes with Inheritance
+
+```python
+class Animal:
+    name = ""
+    age = 0
+    
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+    
+    virtual def speak(self):
+        println("...")
+    
+    def info(self):
+        println(self.name)
+
+class Dog extends Animal:
+    breed = ""
+    
+    override def speak(self):
+        println("Woof!")
+    
+    def fetch(self):
+        println("Fetching...")
+
+class Cat extends Animal:
+    override def speak(self):
+        println("Meow!")
+
+// Usage
+let dog = Dog("Rex", 3)
+dog.speak()  // Woof!
+
+let cat = Cat("Whiskers", 2)
+cat.speak()  // Meow!
+```
+
+#### Traits and Interfaces
+
+```rust
+// Trait (Rust-style)
+trait Drawable {
+    fn draw(&self);
+    fn get_color(&self) -> String;
+}
+
+// Interface (Python-style)
+interface Movable:
+    def move(self, x: i32, y: i32)
+    def get_position(self)
+
+// Implementation
+impl Drawable for Sprite {
+    fn draw(&self) {
+        println("Drawing sprite...")
+    }
+    
+    fn get_color(&self) -> String {
+        return "red"
+    }
+}
+
+// Class with multiple interfaces
+class Sprite implements Drawable, Movable:
+    x = 0
+    y = 0
+    
+    def draw(self):
+        println("Sprite on screen")
+    
+    def move(self, dx, dy):
+        self.x = self.x + dx
+        self.y = self.y + dy
+```
+
+---
+
+## Zom Backends
+
+### Available Backends
+
+| Backend | Hardware | Status |
+|---------|----------|--------|
+| **CPU** | x86-64 | ✅ Full support |
+| **CUDA** | NVIDIA GPU | ✅ Full support |
+| **ROCm** | AMD GPU | ✅ HIP-CPU fallback |
+| **Vulkan** | Any GPU | ✅ SPIR-V compute |
+
+### Backend Selection
+
+```bash
+# Auto-select best backend
+zom run matmul 1024
+
+# Force specific backend
+zom run matmul 1024 --cuda    # NVIDIA
+zom run matmul 1024 --rocm    # AMD (or HIP-CPU)
+zom run matmul 1024 --cpu     # CPU only
+```
+
+### ROCm/HIP-CPU Mode
+
+If you don't have an AMD GPU, Zom automatically uses HIP-CPU:
+
+```bash
+# This works without AMD hardware
+cargo run -p zom-amd --example demo_hip_cpu
+
+# Output shows:
+# Mode: HipCpu
+# Device: AMD Ryzen 5 5600X (HIP-CPU)
+# Compute Units: 12
+```
+
+---
+
+## CLI Commands
+
+### ADead-BIB Compiler (`adeadc`)
+
+```bash
+# Run program (compile + execute)
+adeadc run file.adB
+
+# Build executable
+adeadc build file.adB
+adeadc build file.adB -o output.exe
+
+# Syntax check only
+adeadc check file.adB
+
+# Interactive REPL
+adeadc play
+
+# Ultra-compact binaries
+adeadc tiny file.adB    # < 500 bytes
+adeadc nano file.adB    # ~ 1 KB
+adeadc micro file.adB   # < 256 bytes
+
+# GPU detection
+adeadc gpu
+```
+
+### Zom Runtime (`zom`)
+
+```bash
+# List backends
+zom backends
+
+# System status
+zom status
+
+# Run benchmarks
+zom bench
+
+# Run operations
+zom run vectoradd 1000000
+zom run matmul 1024 --cuda
+zom run saxpy 10000000 --rocm
+```
+
+### Playground Commands
+
+In `adeadc play` mode:
+
+| Command | Shortcut | Description |
+|---------|----------|-------------|
+| `:help` | `:h` | Show help |
+| `:run` | `:r` | Execute buffer |
+| `:clear` | `:c` | Clear buffer |
+| `:ast` | `:a` | Show AST |
+| `:tokens` | `:t` | Show tokens |
+| `:vars` | `:v` | Show variables |
+| `:exit` | `:q` | Quit |
+
+---
+
+## Examples
+
+### Basic Examples
+
+Located in `/examples/`:
+
+| File | Description |
+|------|-------------|
+| `hello.adB` | Hello World |
+| `variables.adB` | Variables and types |
+| `aritmetica.adB` | Arithmetic operations |
+| `funciones.adB` | Functions |
+| `objetos.adB` | Objects and classes |
+| `herencia.adB` | Inheritance |
+| `vectores.adB` | Vectors/arrays |
+
+### Running Examples
+
+```bash
+# Run any example
+adeadc run examples/hello.adB
+
+# Build to executable
+adeadc build examples/hello.adB -o hello.exe
+./hello.exe
+```
+
+### Complete Example: Calculator
+
+```rust
+// calculator.adB
+
+fn add(a: i32, b: i32) -> i32 {
     return a + b
 }
 
-fn square(x) {
-    return x * x
+fn subtract(a: i32, b: i32) -> i32 {
+    return a - b
 }
-```
 
-### Call Functions
+fn multiply(a: i32, b: i32) -> i32 {
+    return a * b
+}
 
-```rust
-let result = add(10, 5)
-println(result)  // 15
-```
-
-### Recursion
-
-```rust
-fn factorial(n) {
-    if n <= 1 {
-        return 1
+fn divide(a: i32, b: i32) -> i32 {
+    if b == 0 {
+        println("Error: Division by zero!")
+        return 0
     }
-    return n * factorial(n - 1)
+    return a / b
 }
 
-let f5 = factorial(5)  // 120
+fn main() {
+    println("Calculator Demo")
+    println("===============")
+    
+    let x = 20
+    let y = 5
+    
+    println("x = 20, y = 5")
+    println("x + y =")
+    println(add(x, y))
+    
+    println("x - y =")
+    println(subtract(x, y))
+    
+    println("x * y =")
+    println(multiply(x, y))
+    
+    println("x / y =")
+    println(divide(x, y))
+}
 ```
 
-## Features
+---
 
-- ✅ Rust-style syntax (`fn`, `let`, `const`)
-- ✅ Direct compilation to x86-64 binary
-- ✅ Small binaries (~2KB)
-- ✅ No runtime dependencies
-- ✅ `print()` and `println()` for output
-- ✅ Arithmetic operations (+, -, *, /)
-- ✅ Escape sequences (\n, \t, \r)
-- ✅ Control flow (if/else, while, for)
-- ✅ Comparisons (==, !=, <, >, <=, >=)
-- ✅ Custom functions with parameters
-- ✅ Recursion
+## GPU Acceleration
 
-## Binary Sizes
+### CUDA (NVIDIA)
 
-| Type | Size |
-|------|------|
-| Standard | ~2 KB |
-| Tiny | < 500 bytes |
+```bash
+# Detect NVIDIA GPU
+adeadc gpu
 
-## License
+# Run matrix multiplication on GPU
+zom run matmul 2048 --cuda
 
-MIT License
+# Generate SPIR-V shader
+adeadc spirv matmul 1024
+```
+
+### ROCm (AMD)
+
+```bash
+# Run with ROCm (uses HIP-CPU if no AMD GPU)
+zom run vectoradd 1000000 --rocm
+
+# Run AMD benchmarks
+cargo run -p zom-amd --example demo_hip_cpu
+```
+
+### Vulkan (Cross-platform)
+
+```bash
+# Initialize Vulkan
+adeadc vulkan
+
+# Run compute shader
+zom run compute shader.spv
+```
+
+---
+
+## Troubleshooting
+
+### Common Issues
+
+**1. "Command not found: adeadc"**
+```bash
+# Make sure cargo bin is in PATH
+export PATH="$HOME/.cargo/bin:$PATH"
+
+# Or reinstall
+cargo install --path . --force
+```
+
+**2. "No GPU detected"**
+```bash
+# Check GPU
+adeadc gpu
+
+# If no GPU, use CPU backend
+zom run matmul 1024 --cpu
+```
+
+**3. "ROCm not available"**
+- This is normal if you don't have AMD GPU
+- Zom automatically uses HIP-CPU fallback
+- All ROCm features work, just on CPU
+
+**4. Build errors**
+```bash
+# Clean and rebuild
+cargo clean
+cargo build --release
+```
+
+### Getting Help
+
+- **GitHub Issues**: [github.com/ADeadBIB/Zom/issues](https://github.com/ADeadBIB/Zom/issues)
+- **Email**: eddi.salazar.dev@gmail.com
+
+---
+
+## Quick Reference
+
+### Syntax Cheat Sheet
+
+```rust
+// Variables
+let x = 42              // Immutable
+let mut y = 0           // Mutable
+const PI = 3            // Constant
+
+// Functions
+fn name(arg: type) -> return_type { }
+def name(arg):
+
+// Control flow
+if condition { } else { }
+if condition:
+while condition { }
+for i in range(n):
+
+// OOP
+struct Name { field: type }
+impl Name { fn method(&self) { } }
+class Name:
+class Child extends Parent:
+trait Name { fn method(&self); }
+```
+
+### Binary Sizes
+
+| Mode | Size | Command |
+|------|------|---------|
+| Standard | ~1.5 KB | `adeadc build` |
+| Tiny | < 500 bytes | `adeadc tiny` |
+| Nano | ~1 KB | `adeadc nano` |
+| Micro | < 256 bytes | `adeadc micro` |
+
+---
+
+<div align="center">
+
+**🧟 Zom - Zero Overhead Multi-backend**
+
+*Write once, run everywhere... at the speed of assembly*
+
+</div>

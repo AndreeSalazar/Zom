@@ -1,127 +1,154 @@
-# ADead-BIB - Roadmap de Mejoras Futuras
+# 🧟 Zom - Roadmap
 
-## v0.5.0 ✅
-
-### Completado
-- [x] Sintaxis estilo Rust (`fn`, `let`, `const`)
-- [x] `print()` sin salto de línea automático
-- [x] `println()` con salto de línea automático
-- [x] Secuencias de escape (`\n`, `\t`, `\r`)
-- [x] Operaciones aritméticas (+, -, *, /)
-- [x] Compilación directa a binario x86-64
-- [x] Soporte para Windows PE
-- [x] Ejemplos organizados y simplificados
-- [x] Guías en español e inglés
+> **Zero Overhead Multi-backend Compiler**
 
 ---
 
-## v0.6.0 ✅
+## Current Version: v2.0.0 (Zom)
 
-### Control de Flujo
-- [x] `if` / `else` condicionales
-- [x] `while` loops
-- [x] `for` loops (for i in 0..10)
-- [x] `break` y `continue`
+### ✅ Completed
 
-### Comparaciones
-- [x] `==` igual
-- [x] `!=` diferente
-- [x] `<` menor que
-- [x] `>` mayor que
-- [x] `<=` menor o igual
-- [x] `>=` mayor o igual
+#### ADead-BIB Core
+- [x] Rust + Python dual syntax
+- [x] Direct x86-64 compilation
+- [x] Ultra-small binaries (~1.5 KB)
+- [x] Full OOP (classes, inheritance, traits)
+- [x] Control flow (if/else, while, for)
+- [x] Functions with types
+- [x] Escape sequences (`\n`, `\t`, `\r`)
+- [x] Interactive REPL (playground)
+- [x] Windows PE support
+- [x] Documentation (EN/ES)
 
----
+#### Zom Multi-Backend
+- [x] CPU backend (x86-64 native)
+- [x] CUDA backend (NVIDIA GPUs)
+- [x] ROCm backend (AMD GPUs)
+- [x] Vulkan backend (SPIR-V)
+- [x] Backend trait abstraction
+- [x] Cost model scheduler
 
-## v0.7.0 ✅
-
-### Funciones Avanzadas
-- [x] Definir funciones propias
-- [x] Llamar funciones
-- [x] Parámetros de funciones
-- [x] Valores de retorno (`return`)
-- [x] Recursión
-
----
-
-## v0.8.0 ✅
-
-### Tipos de Datos
-- [x] Booleanos (`true`, `false`)
-- [x] Números flotantes con decimales reales (%.2f)
-- [ ] Strings con operaciones (futuro)
-- [ ] Arrays/listas (futuro)
+#### Zom-AMD Integration
+- [x] HIP-CPU runtime (Ryzen optimized)
+- [x] HIP-GPU runtime (ready for AMD GPUs)
+- [x] IR → HIP → Binary pipeline
+- [x] AMD GCN/RDNA opcodes
+- [x] Auto-vectorization optimizer
+- [x] ROCm-compatible benchmarks
+- [x] HEX output generation
 
 ---
 
-## v0.9.0 ✅
+## v2.1.0 (Next)
 
-### Entrada de Usuario
-- [x] `input()` para leer del teclado (placeholder: retorna 42)
-- [ ] Conversión de tipos (futuro)
+### Language Features
+- [ ] String operations (concat, slice, find)
+- [ ] Arrays/vectors with methods
+- [ ] Pattern matching (`match`)
+- [ ] Error handling (`Result`, `Option`)
+- [ ] Generics (`fn foo<T>(x: T)`)
 
----
+### Backends
+- [ ] Metal backend (Apple Silicon)
+- [ ] DirectX 12 compute
+- [ ] WebGPU backend
+- [ ] ARM64 native support
 
-## v1.0.0 ✅
-
-### Estabilidad
-- [x] Manejo de errores mejorado
-- [x] Mensajes de error claros
-- [x] Tracking de líneas en lexer
-- [x] Tests automatizados (50+ tests)
-- [x] Documentación completa
-
----
-
-## v1.1.0 ✅
-
-### Flotantes Reales
-- [x] Números flotantes con decimales (%.2f)
-- [x] PI = 3.14, E = 2.72
+### Optimizations
+- [ ] LLVM IR generation (optional)
+- [ ] Link-time optimization
+- [ ] Profile-guided optimization
+- [ ] Auto-parallelization
 
 ---
 
-## v1.2.0 (Actual) ✅
+## v2.2.0 (Future)
 
-### OOP Completo
-- [x] `struct` con campos
-- [x] `impl` para métodos
-- [x] Sintaxis `Struct::method()`
-- [ ] `trait` para interfaces (futuro)
-
-### Módulos
-- [ ] `import` para importar código
-- [ ] Organización en archivos
-
-### Optimizaciones
-- [ ] Optimización de código generado
-- [ ] Binarios más pequeños
-- [ ] Soporte para Linux ELF
-
-### Avanzado
+### Advanced Features
 - [ ] Async/await
-- [ ] Manejo de memoria
-- [ ] FFI (llamar código C)
+- [ ] Coroutines
+- [ ] Memory arenas
+- [ ] FFI (C interop)
+- [ ] WASM compilation
+
+### Tooling
+- [ ] Language server (LSP)
+- [ ] VS Code extension
+- [ ] Debugger integration
+- [ ] Package manager
+
+### Platform Support
+- [ ] Linux ELF binaries
+- [ ] macOS Mach-O binaries
+- [ ] Cross-compilation
+- [ ] Embedded targets (ARM Cortex)
 
 ---
 
-## Cómo Contribuir
+## v3.0.0 (Vision)
 
-1. Fork el repositorio
-2. Crea una rama para tu feature
-3. Haz tus cambios
-4. Envía un Pull Request
+### Self-Hosting
+- [ ] Compiler written in ADead-BIB
+- [ ] Bootstrap from Rust version
+- [ ] Self-compiling toolchain
 
-## Prioridades
-
-| Prioridad | Feature |
-|-----------|---------|
-| Alta | Control de flujo (if/while/for) |
-| Alta | Comparaciones |
-| Media | Funciones propias |
-| Media | Input del usuario |
-| Baja | OOP completo |
+### Enterprise
+- [ ] JIT compilation
+- [ ] Hot code reloading
+- [ ] Distributed compilation
+- [ ] Cloud deployment tools
 
 ---
 
-*Este roadmap puede cambiar según las necesidades del proyecto.*
+## Hardware Wishlist 🎁
+
+> *For better testing and development*
+
+| Hardware | Purpose | Status |
+|----------|---------|--------|
+| **AMD Radeon RX 7900** | Real HIP-GPU testing | 🙏 Waiting for AMD |
+| **Apple M3 Mac** | Metal backend | 📋 Planned |
+| **Raspberry Pi 5** | ARM testing | 📋 Planned |
+
+*Dear AMD: The ROCm code is ready. Just saying.* 😉
+
+---
+
+## Contributing
+
+1. Fork the repository
+2. Create feature branch: `git checkout -b feature/amazing`
+3. Commit changes: `git commit -m 'Add feature'`
+4. Push: `git push origin feature/amazing`
+5. Open Pull Request
+
+### Priority Areas
+
+| Priority | Area | Description |
+|----------|------|-------------|
+| 🔴 High | String ops | String manipulation |
+| 🔴 High | Arrays | Vector operations |
+| 🟡 Medium | Linux ELF | Linux binary support |
+| 🟡 Medium | LSP | IDE integration |
+| 🟢 Low | WASM | Web compilation |
+
+---
+
+## Version History
+
+| Version | Date | Highlights |
+|---------|------|------------|
+| v2.0.0 | Dec 2024 | Zom multi-backend, AMD integration |
+| v1.2.0 | Nov 2024 | Full OOP, traits |
+| v1.0.0 | Oct 2024 | Stable release |
+| v0.5.0 | Sep 2024 | Initial public release |
+
+---
+
+<div align="center">
+
+*This roadmap evolves with the project. Suggestions welcome!*
+
+**🧟 Zom - Dead simple, yet unstoppable**
+
+</div>
