@@ -19,6 +19,7 @@ members = [
     "crates/backend-cuda",
     "crates/backend-rocm",
     "crates/zom-cli",
+    "zom-amd",
 ]
 
 [workspace.package]

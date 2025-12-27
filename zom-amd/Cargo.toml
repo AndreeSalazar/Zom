@@ -1,0 +1,23 @@
+[package]
+name = "zom-amd"
+version = "0.1.0"
+edition = "2021"
+authors = ["Eddi Andreé Salazar Matos <eddi.salazar.dev@gmail.com>"]
+description = "Zom-AMD: ADead-BIB + ROCm Integration - Compilación directa a binario/HEX para AMD"
+license = "Apache-2.0"
+repository = "https://github.com/ADeadBIB/Zom"
+
+[dependencies]
+# Dependencias del workspace
+zom-core = { path = "../crates/zom-core" }
+zom-ir = { path = "../crates/zom-ir" }
+
+[features]
+default = ["hip-cpu"]
+hip-cpu = []
+hip-gpu = []
+full = ["hip-cpu", "hip-gpu"]
+
+[lib]
+name = "zom_amd"
+path = "lib.rs"

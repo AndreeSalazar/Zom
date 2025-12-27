@@ -42,3 +42,12 @@ dist/
 *.test
 test_output/
 
+# External dependencies (ROCm/HIP-CPU clones)
+/external/amd-base/HIP-CPU/
+/external/amd-base/ROCm/
+
+# Generated HEX files
+*.hex
+
+# Zom-AMD build artifacts
+/zom-amd/target/
